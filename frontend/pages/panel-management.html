@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Panel Management</title>
+
+    <link rel="stylesheet" href="../styles/panel.css" />
+    <link rel="stylesheet" href="../styles/base/base.css" />
+    <link rel="stylesheet" href="../styles/theme-polish.css" />
+  </head>
+
+  <body>
+  <div class="panel-container">
+    <div class="panel-header">
+      <div>
+        <h2>Panel Members</h2>
+        <p>Manage and onboard interview panel members.</p>
+      </div>
+
+      <button class="add-panel-btn" id="open-panel-modal-btn">
+        + Add Panel Member
+      </button>
+    </div>
+
+    <div class="panel-card">
+      <div class="panel-table-wrapper">
+        <table class="panel-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Mobile</th>
+              <th>Organization</th>
+              <th>Designation</th>
+            </tr>
+          </thead>
+          <tbody id="panel-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel-modal-overlay hidden" id="panel-modal">
+    <div class="panel-modal-box">
+      <div class="panel-modal-header">
+        <h2>Create Panel Member</h2>
+
+        <button type="button" id="close-panel-modal">
+          ×
+        </button>
+      </div>
+
+      <form id="panel-form" class="panel-form" novalidate>
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="name" />
+          <small class="field-error" id="name-error"></small>
+        </div>
+
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="email" />
+          <small class="field-error" id="email-error"></small>
+        </div>
+
+        <div class="form-group">
+          <label>Mobile</label>
+          <input type="text" id="mobile" />
+          <small class="field-error" id="mobile-error"></small>
+        </div>
+
+        <div class="form-group">
+          <label>Organization</label>
+          <input type="text" id="organization" />
+          <small class="field-error" id="organization-error"></small>
+        </div>
+
+        <div class="form-group full-width">
+          <label>Designation</label>
+          <input type="text" id="designation" />
+          <small class="field-error" id="designation-error"></small>
+        </div>
+
+        <div class="full-width">
+          <button class="btn-create" type="submit">
+            Create Panel
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+  <script type="module" src="../scripts/candidate/panel.js"></script>
+</body>
+</html>
